@@ -3,33 +3,15 @@
   "updates": [
     {
       "date": "2026-12-27",
-      "category": "JOGO",
-      "title": "Prólogo refeito e testado em Play Mode",
-      "description": "Sabadou dormindo, acordando e se espreguiçando, corredor em cadência natural (sem deslizar) e a folhinha piscando de SÁBADO para DOMINGO uma única vez. A cutscene ficou em cerca de 37 segundos, com pulo, pausa e reinício testados e 0 erros no Console."
+      "category": "DESENVOLVIMENTO",
+      "title": "Jogo em desenvolvimento ativo",
+      "description": "O Sabadou World segue em construção e cada etapa concluída aqui no diário foi testada internamente antes de ser anunciada. Sem spoilers: detalhes de história e gameplay ficam guardados para o momento certo."
     },
     {
       "date": "2026-12-27",
-      "category": "ARTE",
-      "title": "Casa em visual toon, luz refeita e céu em degradê",
-      "description": "Paredes, piso, teto e móveis ganharam materiais toon; a iluminação foi refeita para o rosto do Sabadou ficar legível e a pele do Calabreso não ficar laranja. O céu em degradê aparece pelas janelas da sala. Tudo testado em Play Mode."
-    },
-    {
-      "date": "2026-12-27",
-      "category": "SISTEMA",
-      "title": "Porta da frente só abre com os 2 invasores e o panfleto",
-      "description": "A saída da casa para a floresta agora exige derrotar os 2 invasores e coletar o panfleto. O caminho completo — combate, panfleto, porta aberta e floresta carregada — foi testado de ponta a ponta."
-    },
-    {
-      "date": "2026-12-27",
-      "category": "JOGO",
-      "title": "Queda no limbo da casa corrigida",
-      "description": "Faltavam dois tiles de piso na casa inicial, onde o jogador caía no vazio. O piso foi corrigido e uma zona de segurança devolve o jogador ao último ponto válido se ele cair. Testado em Play Mode."
-    },
-    {
-      "date": "2026-12-27",
-      "category": "INTERFACE",
-      "title": "Olhos do Sabadou refeitos, aguardando revisão",
-      "description": "Olhos todo pretos e brilhantes, sem anel claro, e contorno ajustado para limpar os risquinhos no tronco. A etapa aguarda a revisão final do criador antes de ser dada como pronta."
+      "category": "VISUAL",
+      "title": "Identidade visual em evolução",
+      "description": "O visual do jogo está sendo refinado etapa por etapa, com testes internos a cada ajuste. O resultado final será revelado no momento certo."
     },
     {
       "date": "2026-12-27",

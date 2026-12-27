@@ -61,3 +61,6 @@
 @media(max-width:760px){.dev-hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.dev-hero h1{font-size:clamp(1.9rem,10vw,3rem);line-height:1.02}.dev-hero h1 span{display:inline}}
 .dev-page,.dev-hero,.dev-hero h1,.dev-lead{max-width:100%}
+
+/* teaser: imagem ambiente escurecida, sem revelar gameplay */
+.dev-visual.dev-shot img{filter:brightness(.58) saturate(.72) contrast(1.02)}
