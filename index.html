@@ -4,23 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10091a">
-<meta name="sabadou-build" content="build-20261227152000-devportal2">
+<meta name="sabadou-build" content="build-20261227-portal-conservador">
 <meta name="description" content="Acompanhe o desenvolvimento do jogo Sabadou e envie seu @ para demonstrar interesse em participar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sabadou">
+<meta property="og:title" content="Sabadou — o jogo está sendo feito">
+<meta property="og:description" content="Acompanhe o desenvolvimento do jogo Sabadou: progresso real, bastidores e novidades. E envie seu @ para demonstrar interesse em participar.">
+<meta property="og:image" content="img/og-sabadou.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/sabadou-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sabadou-dev.css?v=20261227-2">
+<link rel="stylesheet" href="css/sabadou-dev.css?v=portal-conservador-1">
 <script src="config.js"></script>
 <script src="js/sabadou-maintenance.js"></script>
 <script>window.SabadouMaintenance.guard({url:'manutencao.html?site=oficial'});</script>
-<script defer src="js/sabadou-release.js?v=build-20261227152000-devportal2"></script>
-<script defer src="js/sabadou-dev.js?v=20261227-2"></script>
+<script defer src="js/sabadou-release.js?v=build-20261227-portal-conservador"></script>
+<script defer src="js/sabadou-dev.js?v=portal-conservador-1"></script>
 <title>Sabadou — desenvolvimento do jogo</title>
 </head>
 <body data-site="oficial" class="dev-page">
 <header class="dev-nav">
 <a class="dev-brand" href="#inicio">SABADOU<span style="color:var(--hot)">.</span></a>
-<nav class="dev-navlinks" aria-label="Navegação principal"><a href="#desenvolvimento">Projeto</a><a href="#novidades">Novidades</a><a href="#participar">Participar</a><button class="dev-btn secondary" id="admin-login-button" type="button">Área do criador</button></nav>
+<button class="dev-menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="dev-navlinks" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button><nav class="dev-navlinks" id="dev-navlinks" aria-label="Navegação principal"><a href="#desenvolvimento">Projeto</a><a href="#bastidores">Bastidores</a><a href="#novidades">Novidades</a><a href="#participar">Participar</a><button class="dev-btn secondary" id="admin-login-button" type="button">Área do criador</button></nav>
 </header>
 <main id="inicio">
 <section class="dev-wrap dev-hero">
@@ -28,14 +36,25 @@
 <p class="dev-lead">O site agora é o ponto de encontro de quem quer acompanhar a criação do jogo. Por aqui vão aparecer novidades, etapas concluídas e informações confirmadas — sem promessa vazia.</p>
 <div class="dev-actions"><a class="dev-btn" href="#desenvolvimento">Acompanhar o projeto</a><a class="dev-btn secondary" href="#participar">Quero participar</a></div>
 </div>
-<div class="dev-visual" aria-label="Identidade visual do projeto Sabadou"><div class="dev-screen"><div class="dev-screen-top"><span>SABADOU / GAME PROJECT</span><span>DEV LOG</span></div><div class="dev-screen-title">UM JOGO.<br><span>UM SÁBADO.</span><br>MUITAS HISTÓRIAS.</div><div class="dev-screen-bottom"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<figure class="dev-visual dev-shot"><img src="img/jogo/sala-calabreso.webp" width="1280" height="720" alt="Captura real do jogo em Play Mode: sala roxa da casa do Sabadou, com o Calabreso sentado no sofá." fetchpriority="high"><figcaption><span class="dev-shot-badge">captura real do jogo</span></figcaption></figure>
 </section>
 <section class="dev-section" id="desenvolvimento"><div class="dev-wrap">
-<div class="dev-section-head"><span class="dev-eyebrow">01 / acompanhamento</span><h2>Por dentro do projeto</h2><p>Esta página será atualizada conforme cada etapa for realmente concluída. O painel começa sem porcentagens ou datas inventadas; as próximas atualizações serão publicadas aqui.</p><span class="dev-status">Desenvolvimento em andamento</span></div>
+<div class="dev-section-head"><span class="dev-eyebrow">01 / acompanhamento</span><h2>Por dentro do projeto</h2><p>Sem porcentagens inventadas: só entra aqui o que já foi feito e testado no jogo. O que ainda está no roteiro fica marcado como próximo passo.</p><span class="dev-status">Desenvolvimento em andamento</span></div>
 <div class="dev-grid">
-<article class="dev-card"><span class="dev-card-number">01</span><h3>Construção do jogo</h3><p>Desenvolvimento das mecânicas, sistemas e estrutura principal.</p></article>
-<article class="dev-card"><span class="dev-card-number">02</span><h3>Personagens e mundo</h3><p>Trabalho nos personagens, cenários, interações e ambientação.</p></article>
-<article class="dev-card"><span class="dev-card-number">03</span><h3>Testes e melhorias</h3><p>Correções, ajustes de qualidade e preparação para apresentar novidades.</p></article>
+<article class="dev-card"><span class="dev-tag dev-tag-done">Pronto e testado</span><span class="dev-card-number">01</span><h3>Casa, porta da frente e saída para a floresta</h3><p>Correção da queda no limbo da casa inicial, porta da frente destravando só depois dos 2 invasores derrotados e do panfleto coletado — e a travessia até a floresta carregar em Play Mode, sem erros.</p></article>
+<article class="dev-card"><span class="dev-tag dev-tag-done">Pronto e testado</span><span class="dev-card-number">02</span><h3>Visual toon, luz e céu da casa</h3><p>Materiais toon na sala, iluminação refeita (rosto legível, pele do Calabreso sem ficar laranja), pós-processo Neutral e céu em degradê visível pelas janelas. Testado em Play Mode com capturas conferidas.</p></article>
+<article class="dev-card"><span class="dev-tag dev-tag-next">No roteiro — próximos passos</span><span class="dev-card-number">03</span><h3>Prólogo, ritmo e legendas</h3><p>O prólogo já foi refeito e testado: Sabadou dormindo, acordando, corredor em cadência natural e o calendário SÁBADO → DOMINGO, em cerca de 37 segundos. Em seguida vêm ritmo geral/HUD, Calabreso vivo e as legendas novas.</p></article>
+</div>
+<p class="dev-note">Os olhos do Sabadou também foram refeitos (pretos e brilhantes, sem anel claro) e aguardam a revisão final do criador antes de serem dados como prontos.</p>
+</div></section>
+<section class="dev-section" id="bastidores"><div class="dev-wrap">
+<div class="dev-section-head"><span class="dev-eyebrow">bastidores / capturas reais</span><h2>Dentro do jogo, de verdade</h2><p>Capturas reais feitas em Play Mode durante o desenvolvimento — sem imagem ilustrativa e sem render inventado. É o jogo como ele está hoje.</p></div>
+<div class="dev-gallery">
+<figure class="dev-shot"><img src="img/jogo/gameplay-casa.webp" width="1280" height="720" loading="lazy" alt="Captura real do jogo em Play Mode: exploração dentro da casa do Sabadou."><figcaption><span class="dev-shot-badge">captura real do jogo</span><span class="dev-gallery-cap">Exploração dentro da casa</span></figcaption></figure>
+<figure class="dev-shot"><img src="img/jogo/sabadou.webp" width="1280" height="720" loading="lazy" alt="Captura real do jogo em Play Mode: o Sabadou dentro de casa."><figcaption><span class="dev-shot-badge">captura real do jogo</span><span class="dev-gallery-cap">O Sabadou em casa</span></figcaption></figure>
+<figure class="dev-shot"><img src="img/jogo/calabreso.webp" width="1280" height="720" loading="lazy" alt="Captura real do jogo em Play Mode: o Calabreso dentro da casa."><figcaption><span class="dev-shot-badge">captura real do jogo</span><span class="dev-gallery-cap">O Calabreso na casa</span></figcaption></figure>
+<figure class="dev-shot"><img src="img/jogo/calendario.webp" width="1280" height="720" loading="lazy" alt="Captura real do jogo em Play Mode: a folhinha do calendário que pisca de SÁBADO para DOMINGO."><figcaption><span class="dev-shot-badge">captura real do jogo</span><span class="dev-gallery-cap">A folhinha: HOJE É SÁBADO → DOMINGO</span></figcaption></figure>
+<figure class="dev-shot"><img src="img/jogo/rosto.webp" width="1280" height="720" loading="lazy" alt="Captura real do jogo em Play Mode: close do rosto do Sabadou, com os olhos pretos e brilhantes refeitos."><figcaption><span class="dev-shot-badge">captura real do jogo</span><span class="dev-gallery-cap">Close do Sabadou — olhos refeitos</span></figcaption></figure>
 </div>
 </div></section>
 <section class="dev-section" id="novidades"><div class="dev-wrap">
@@ -55,5 +74,5 @@
 </div></section>
 </main>
 <footer class="dev-footer"><div class="dev-wrap"><span>SABADOU — desenvolvimento do jogo</span><span>Novidades serão publicadas conforme forem confirmadas.</span></div></footer>
-<dialog class="dev-auth" id="ul"><form id="ulf"><span class="dev-eyebrow">acesso restrito</span><h3 id="ut">entrar</h3><label for="uh">Seu @</label><input id="uh" autocomplete="username" autocapitalize="none" maxlength="30" required><label for="upw">Senha</label><input id="upw" type="password" autocomplete="current-password" required maxlength="72"><p id="um" role="status"></p><div class="dev-auth-actions"><button class="dev-btn" id="usubmit" type="submit">Entrar</button><button class="dev-btn secondary" id="uswitch" type="button">Criar conta</button><button class="dev-btn secondary" type="button" onclick="document.getElementById('ul').close()">Fechar</button></div></form></dialog>
+<dialog class="dev-auth" id="ul" aria-labelledby="ut"><form id="ulf"><span class="dev-eyebrow">acesso restrito</span><h3 id="ut">entrar</h3><label for="uh">Seu @</label><input id="uh" autocomplete="username" autocapitalize="none" maxlength="30" required><label for="upw">Senha</label><input id="upw" type="password" autocomplete="current-password" required maxlength="72"><p id="um" role="status"></p><div class="dev-auth-actions"><button class="dev-btn" id="usubmit" type="submit">Entrar</button><button class="dev-btn secondary" id="uswitch" type="button">Criar conta</button><button class="dev-btn secondary" type="button" onclick="document.getElementById('ul').close()">Fechar</button></div></form></dialog>
 </body></html>

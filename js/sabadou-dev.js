@@ -2,6 +2,8 @@
 const cfg=typeof SITE_CONFIG!=='undefined'?SITE_CONFIG:(window.SITE_CONFIG||{});const by=id=>document.getElementById(id);
 const form=by('interest-form'),status=by('interest-status'),adminPanel=by('admin-panel'),adminList=by('admin-list');
 let sb=null,auth=null,isAdmin=false,busy=false;
+const menuBtn=by('menu-toggle'),menuLinks=by('dev-navlinks');
+if(menuBtn&&menuLinks){menuBtn.addEventListener('click',()=>{const open=menuLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});menuLinks.addEventListener('click',e=>{if(e.target.closest('a,button')){menuLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menu')}})}
 const say=(el,msg)=>{if(el)el.textContent=msg};
 const validHandle=v=>/^[a-z0-9._]{1,30}$/i.test(v);
 function entry(row){
