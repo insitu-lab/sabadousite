@@ -95,5 +95,6 @@ form.addEventListener('submit',async event=>{
  finally{busy=false;button.disabled=false}
 });
 by('admin-refresh-button').addEventListener('click',loadQueue);
-loadUpdates();\ninit().catch(error=>{console.warn('Sabadou dev site:',error);say(status,'Não foi possível conectar ao sistema agora.')});
+loadUpdates();
+init().catch(error=>{console.warn('Sabadou dev site:',error);say(status,'Não foi possível conectar ao sistema agora.')});
 })();
