@@ -71,7 +71,11 @@ async function init(){
  ]);
  sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
  window.SabadouMaintenance?.attachClient(sb);
- auth=window.SabadouFanAuth.mount({getClient:()=>sb,onSignedIn:async()=>{await checkAdmin();if(!isAdmin)throw new Error('Esta conta não tem acesso ao painel administrativo.')}});
+ auth=window.SabadouFanAuth.mount({getClient:()=>sb,onSignedIn:async()=>{
+  await checkAdmin();
+  if(!isAdmin){await sb.auth.signOut({scope:'local'});throw new Error('Esta conta não tem acesso ao painel administrativo.')}
+ }});
+ by('uswitch').hidden=true;
  by('admin-login-button').addEventListener('click',()=>{auth.mode(false);auth.open()});
  by('admin-logout-button').addEventListener('click',async()=>{await sb.auth.signOut({scope:'local'});isAdmin=false;adminPanel.hidden=true;say(status,'Você saiu do painel.')});
  sb.auth.onAuthStateChange(()=>setTimeout(()=>checkAdmin().catch(()=>{}),0));
