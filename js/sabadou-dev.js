@@ -35,8 +35,8 @@ async function changeStatus(id,value,button){
 async function checkAdmin(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){isAdmin=false;adminPanel.hidden=true;return}
- const {data,error}=await sb.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
- isAdmin=!error&&!!data;
+ const {data,error}=await sb.rpc('is_admin');
+ isAdmin=!error&&data===true;
  adminPanel.hidden=!isAdmin;
  if(isAdmin)await loadQueue();
  else say(status,'Você entrou, mas esta conta não tem permissão de administração.');
@@ -71,7 +71,6 @@ async function init(){
  ]);
  sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
  window.SabadouMaintenance?.attachClient(sb);
- const dialog=by('admin-login');
  auth=window.SabadouFanAuth.mount({getClient:()=>sb,onSignedIn:async()=>{await checkAdmin();if(!isAdmin)throw new Error('Esta conta não tem acesso ao painel administrativo.')}});
  by('admin-login-button').addEventListener('click',()=>{auth.mode(false);auth.open()});
  by('admin-logout-button').addEventListener('click',async()=>{await sb.auth.signOut({scope:'local'});isAdmin=false;adminPanel.hidden=true;say(status,'Você saiu do painel.')});
