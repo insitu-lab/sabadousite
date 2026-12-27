@@ -41,6 +41,28 @@ async function checkAdmin(){
  if(isAdmin)await loadQueue();
  else say(status,'Você entrou, mas esta conta não tem permissão de administração.');
 }
+async function loadUpdates(){
+ const target=by('dev-updates');if(!target)return;
+ try{
+  const response=await fetch('updates.json?_'+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('updates unavailable');
+  const payload=await response.json();
+  if(payload.schema!==1||!Array.isArray(payload.updates))throw new Error('invalid updates');
+  target.replaceChildren();
+  if(!payload.updates.length){const p=document.createElement('p');p.className='dev-empty';p.textContent='Nenhuma atualização publicada ainda. Volte em breve.';target.append(p);return}
+  payload.updates.slice(0,20).forEach(item=>{
+   const card=document.createElement('article');card.className='dev-update';
+   const meta=document.createElement('div');meta.className='dev-update-meta';
+   const tag=document.createElement('span');tag.textContent=String(item.category||'SABADOU').toUpperCase();
+   const date=document.createElement('time');date.dateTime=item.date||'';
+   const parsed=new Date((item.date||'')+'T12:00:00');date.textContent=Number.isNaN(parsed.getTime())?'':parsed.toLocaleDateString('pt-BR');
+   meta.append(tag,date);
+   const title=document.createElement('h3');title.textContent=item.title||'Atualização';
+   const desc=document.createElement('p');desc.textContent=item.description||'';
+   card.append(meta,title,desc);target.append(card);
+  });
+ }catch(error){const p=document.createElement('p');p.className='dev-empty';p.textContent='As atualizações não puderam ser carregadas agora.';target.replaceChildren(p)}
+}
 async function init(){
  if(!cfg.supabaseUrl||!cfg.supabaseKey){say(status,'O formulário está temporariamente indisponível.');return}
  const [lib]=await Promise.all([
@@ -73,5 +95,5 @@ form.addEventListener('submit',async event=>{
  finally{busy=false;button.disabled=false}
 });
 by('admin-refresh-button').addEventListener('click',loadQueue);
-init().catch(error=>{console.warn('Sabadou dev site:',error);say(status,'Não foi possível conectar ao sistema agora.')});
+loadUpdates();\ninit().catch(error=>{console.warn('Sabadou dev site:',error);say(status,'Não foi possível conectar ao sistema agora.')});
 })();
