@@ -1,4 +1,4 @@
-:root{--dev-bg:#10091a;--dev-panel:#1b1028;--dev-line:rgba(191,126,255,.24);--dev-muted:#b7a9c5;--dev-accent:#c58aff;--dev-pink:#ff79cb}
+:root{--bg:#10091a;--ink:#f5ecff;--pur:#a64dff;--hot:#ff4fd8;--lil:#e5b8ff;--disp:'Bagel Fat One','Arial Black',Impact,sans-serif;--sans:'Nunito',system-ui,sans-serif;--dev-bg:#10091a;--dev-panel:#1b1028;--dev-line:rgba(191,126,255,.24);--dev-muted:#b7a9c5;--dev-accent:#c58aff;--dev-pink:#ff79cb}
 .dev-page{background:radial-gradient(70rem 38rem at 85% -10%,rgba(137,64,190,.22),transparent 60%),var(--bg);min-height:100vh}
 .dev-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem max(5vw,20px);border-bottom:1px solid var(--line);background:rgba(16,9,26,.88);backdrop-filter:blur(18px)}
 .dev-brand{font:400 1.55rem var(--disp);color:var(--ink);text-decoration:none;letter-spacing:.02em}
