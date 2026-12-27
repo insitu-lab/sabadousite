@@ -24,12 +24,12 @@ create policy "public can submit game interest" on public.game_interest
 drop policy if exists "admins can read game interest" on public.game_interest;
 create policy "admins can read game interest" on public.game_interest
   for select to authenticated
-  using (exists (select 1 from public.admins where admins.user_id = auth.uid()));
+  using (public.is_admin());
 drop policy if exists "admins can update game interest" on public.game_interest;
 create policy "admins can update game interest" on public.game_interest
   for update to authenticated
-  using (exists (select 1 from public.admins where admins.user_id = auth.uid()))
-  with check (exists (select 1 from public.admins where admins.user_id = auth.uid()));
+  using (public.is_admin())
+  with check (public.is_admin());
 
 -- Permissões SQL explícitas; o RLS acima continua controlando cada linha.
 grant usage on schema public to anon, authenticated;
