@@ -56,7 +56,7 @@
         if(!confirmedAdmin){redirect();return}
       }
       reveal();
-    }catch(error){console.warn('Não foi possível confirmar o acesso durante a manutenção.',error);redirect()}
+    }catch(error){console.warn('Não foi possível confirmar a manutenção; seguindo sem bloquear.',error);reveal()}
     finally{
       guard.checking=false;
       if(guard.again){guard.again=false;check()}

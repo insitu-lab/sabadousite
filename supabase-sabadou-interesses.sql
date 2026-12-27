@@ -36,3 +36,18 @@ grant usage on schema public to anon, authenticated;
 grant insert on table public.game_interest to anon, authenticated;
 grant select, update on table public.game_interest to authenticated;
 grant usage, select on sequence public.game_interest_id_seq to anon, authenticated;
+
+
+-- Opcional recomendado (anti-spam): limite de 3 envios por hora por @.
+-- Rode no SQL Editor quando quiser aplicar. Não bloqueia envios legítimos esporádicos.
+-- create or replace function public.check_interest_rate()
+-- returns trigger language plpgsql security definer as $$
+-- begin
+--   if (select count(*) from public.game_interest where handle = new.handle and created_at > now() - interval '1 hour') >= 3 then
+--     raise exception 'Muitos envios deste @. Tente mais tarde.';
+--   end if;
+--   return new;
+-- end $$;
+-- drop trigger if exists game_interest_rate on public.game_interest;
+-- create trigger game_interest_rate before insert on public.game_interest
+--   for each row execute function public.check_interest_rate();
