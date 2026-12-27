@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const cfg=window.SITE_CONFIG||{};const by=id=>document.getElementById(id);
+const cfg=typeof SITE_CONFIG!=='undefined'?SITE_CONFIG:(window.SITE_CONFIG||{});const by=id=>document.getElementById(id);
 const form=by('interest-form'),status=by('interest-status'),adminPanel=by('admin-panel'),adminList=by('admin-list');
 let sb=null,auth=null,isAdmin=false,busy=false;
 const say=(el,msg)=>{if(el)el.textContent=msg};
