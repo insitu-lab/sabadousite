@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10091a">
-<meta name="sabadou-build" content="build-20261227143600-devportal">
+<meta name="sabadou-build" content="build-20261227152000-devportal2">
 <meta name="description" content="Acompanhe o desenvolvimento do jogo Sabadou e envie seu @ para demonstrar interesse em participar.">
 <link rel="icon" type="image/png" href="img/sabadou-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sabadou-dev.css?v=20261227-1">
+<link rel="stylesheet" href="css/sabadou-dev.css?v=20261227-2">
 <script src="config.js"></script>
 <script src="js/sabadou-maintenance.js"></script>
 <script>window.SabadouMaintenance.guard({url:'manutencao.html?site=oficial'});</script>
-<script defer src="js/sabadou-release.js?v=build-20261227143600-devportal"></script>
-<script defer src="js/sabadou-dev.js?v=20261227-1"></script>
+<script defer src="js/sabadou-release.js?v=build-20261227152000-devportal2"></script>
+<script defer src="js/sabadou-dev.js?v=20261227-2"></script>
 <title>Sabadou — desenvolvimento do jogo</title>
 </head>
 <body data-site="oficial" class="dev-page">
@@ -48,12 +48,12 @@
 <label for="instagram">Seu @ do Instagram<input id="instagram" name="instagram" placeholder="@seuusuario" autocomplete="off" maxlength="31" required></label>
 <label for="interest-message">Mensagem (opcional)<textarea id="interest-message" name="message" maxlength="500" placeholder="Quer deixar alguma ideia ou explicar como gostaria de aparecer?"></textarea></label>
 <div style="position:absolute;left:-10000px" aria-hidden="true"><label>Não preencha este campo<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
-<small>Ao enviar, você autoriza o uso do @ informado para avaliar uma possível participação no jogo. Seu contato não será exibido publicamente.</small>
+<label class="dev-consent"><input id="interest-consent" type="checkbox" required> <span>Li a <a href="privacy.html#participacao-jogo" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso do meu @ para avaliar uma possível participação no jogo.</span></label><small>Seu @ não será exibido publicamente. Se você tem menos de 18 anos, peça a um responsável para ler estas informações com você.</small>
 <button class="dev-btn" type="submit">Enviar meu @</button><p class="dev-message" id="interest-status" role="status" aria-live="polite"></p>
 </form></div>
 <section class="dev-admin" id="admin-panel" hidden><div class="dev-admin-head"><h3>Inscrições recebidas</h3><div><button class="dev-btn secondary" id="admin-refresh-button" type="button">Atualizar</button> <button class="dev-btn secondary" id="admin-logout-button" type="button">Sair</button></div></div><p class="dev-message" id="admin-status" role="status"></p><div class="dev-admin-list" id="admin-list"></div></section>
 </div></section>
 </main>
 <footer class="dev-footer"><div class="dev-wrap"><span>SABADOU — desenvolvimento do jogo</span><span>Novidades serão publicadas conforme forem confirmadas.</span></div></footer>
-<dialog class="dev-auth" id="admin-login"><form id="ulf"><span class="dev-eyebrow">acesso restrito</span><h3 id="ut">entrar</h3><label for="uh">Seu @</label><input id="uh" autocomplete="username" autocapitalize="none" maxlength="30" required><label for="upw">Senha</label><input id="upw" type="password" autocomplete="current-password" required maxlength="72><p id="um" role="status"></p><div class="dev-auth-actions"><button class="dev-btn" id="usubmit" type="submit">Entrar</button><button class="dev-btn secondary" id="uswitch" type="button">Criar conta</button><button class="dev-btn secondary" type="button" onclick="document.getElementById('admin-login').close()">Fechar</button></div></form></dialog>
+<dialog class="dev-auth" id="ul"><form id="ulf"><span class="dev-eyebrow">acesso restrito</span><h3 id="ut">entrar</h3><label for="uh">Seu @</label><input id="uh" autocomplete="username" autocapitalize="none" maxlength="30" required><label for="upw">Senha</label><input id="upw" type="password" autocomplete="current-password" required maxlength="72"><p id="um" role="status"></p><div class="dev-auth-actions"><button class="dev-btn" id="usubmit" type="submit">Entrar</button><button class="dev-btn secondary" id="uswitch" type="button">Criar conta</button><button class="dev-btn secondary" type="button" onclick="document.getElementById('ul').close()">Fechar</button></div></form></dialog>
 </body></html>
